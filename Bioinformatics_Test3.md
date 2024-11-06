@@ -108,3 +108,8 @@ To save this script I used the following command in nano:
 ```
 nano compleasm.qsh
 ```
+To see the number of reads I used the following command:
+
+```
+grep -c "^@" microcitrus_australasica_nanopore.4.fastq
+```
