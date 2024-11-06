@@ -79,6 +79,12 @@ The symbollic link link to my flye fasta file is:
 ln -s ../1_flye/assembly.fasta
 ```
 
+I used the following command to activate compleasm:
+
+```
+conda activate compleasm
+```
+
 I used the following script to run compleasm:
 
 ```
