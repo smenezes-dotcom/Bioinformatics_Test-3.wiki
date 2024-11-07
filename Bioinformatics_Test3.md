@@ -36,9 +36,9 @@ The next step was to use the following script to run flye:
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=48
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p short
-#SBATCH -q short
-#SBATCH -t 03:00:00
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
 #SBATCH --mem=192G
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=smenezes@utk.edu
@@ -93,9 +93,9 @@ I used the following script to run compleasm:
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=10
 #SBATCH -A ISAAC-UTK0318
-#SBATCH -p short
-#SBATCH -q short
-#SBATCH -t 03:00:00
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=smenezes@utk.edu
 
