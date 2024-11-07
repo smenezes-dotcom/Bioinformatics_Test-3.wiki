@@ -98,6 +98,7 @@ I used the following script to run compleasm:
 #SBATCH -t 24:00:00
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -e "stderr.%j.%N"
 
 eval "$(conda shell.bash hook)"
 conda activate compleasm
