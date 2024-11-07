@@ -73,10 +73,16 @@ mkdir 2_compleasm
 cd 2_compleasm
 ```
 
-The symbollic link link to my flye fasta file is:
+The symbollic link to my flye fasta file is:
 
 ```
 ln -s ../1_flye/assembly.fasta
+```
+
+To see the number of reads I used the following command:
+
+```
+grep -c "^@" microcitrus_australasica_nanopore.4.fastq
 ```
 
 I used the following command to activate compleasm:
@@ -115,8 +121,16 @@ To save this script I used the following command in nano:
 ```
 nano compleasm.qsh
 ```
-To see the number of reads I used the following command:
+
+To run the compleasm analysis, I used the following command:
 
 ```
-grep -c "^@" microcitrus_australasica_nanopore.4.fastq
+sbatch compleasm.qsh
+```
+
+To see the results for compleasm analysis, I used the following command:
+
+```
+cd assembly_results_compleasm/
+cat summary.txt
 ```
