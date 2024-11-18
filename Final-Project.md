@@ -6,5 +6,21 @@ mkdir smenezes
 cd smenezes
 ```
 
+Then, I created a new directory to save the files with raw data to be analyzed:
+```
+mkdir 1_rawdata
+cd 1_rawdata
+```
+
+Then, I copied the files with the reference genome information for that directory:
+
+```
+scp /home/mobaxterm/Desktop/Bioinformatics/Final_project/Ccanadensis_705_V3.1.gene.gff3 smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata
+```
+
+```
+scp /home/mobaxterm/Desktop/Bioinformatics/Final_project/Ccanadensis_705_V3.0.fa smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata
+```
+
 
 
