@@ -21,6 +21,11 @@ scp /home/mobaxterm/Desktop/Bioinformatics/Final_project/Ccanadensis_705_V3.1.ge
 ```
 scp /home/mobaxterm/Desktop/Bioinformatics/Final_project/Ccanadensis_705_V3.0.fa smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata
 ```
+To make a symbolic link for the two cultivars files, I used the following commands:
 
+```
+ln -s /lustre/isaac/proj/UTK0318/final_project/raw_data_redbud_pacbio/Covey_m64310e_21122* .
+ln -s /lustre/isaac/proj/UTK0318/final_project/raw_data_redbud_pacbio/ForestPansy_PacBio_CLR.fasta
+```
 
 
