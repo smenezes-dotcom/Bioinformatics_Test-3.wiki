@@ -65,6 +65,6 @@ Then, I used the following script to do the alignment to the reference genome:
 
 eval "$(conda shell.bash hook)"
 conda activate minimap2
-minimap2 -ax map-hifi -t 47 AppSpring_1.0.0_Hap1.Chr11.mmi Covey_m64310e_211222_030952.fastq.gz > Covey_Run1.sam
+minimap2 -ax map-hifi -t 47 Ccanadensis_705_V3.0.fa Covey_m64310e_211222_030952.fastq.gz > Covey_Run1.sam
 ```
 
