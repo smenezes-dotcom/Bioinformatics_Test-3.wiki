@@ -38,6 +38,11 @@ conda install -c bioconda samtools
 samtools fastq Covey_m64310e_211222_030952.hifi_reads.bam > Covey_m64310e_211222_030952.fastq
 samtools fastq Covey_m64310e_211228_221844.hifi_reads.bam > Covey_m64310e_211228_221844.fastq
 ```
+To evaluate the lenght of the reference genome, I used the following commands to run samtools:
 
-
+```
+module load samtools
+samtools faidx Ccanadensis_705_V3.0.fa
+```
+Then, I used the .fai file to see the information from the reference genome file.
 
