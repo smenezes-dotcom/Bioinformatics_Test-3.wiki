@@ -44,5 +44,10 @@ To evaluate the lenght of the reference genome, I used the following commands to
 module load samtools
 samtools faidx Ccanadensis_705_V3.0.fa
 ```
-Then, I used the .fai file to see the information from the reference genome file.
+Then, I used the following command:
+
+```
+awk '{if($1 !~ /^>/) total+=length($0)} END {print "Total genome length:", total}' Ccanadensis_705_V3.0.fa
+```
+
 
