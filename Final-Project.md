@@ -1,8 +1,8 @@
-ISAAC was used for all computational steps. The raw data is located in the folder /nics/d/home/mstaton1/xxx and all analysis steps were completed in the folder /nics/d/home/mstaton1/xxx."
+ISAAC was used for all computational steps. The raw data is located in the folder smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata.
 
 To work on this project, I downloaded the reference genome fasta file and the gene annotation (gff3) file for Cercis canadensis from Phytozome and saved these files on my personal computer.
 
-I created a new directory on /lustre/isaac/proj/UTK0318/final_project/analysis/ by using the following commands:
+Then, I created a new directory on /lustre/isaac/proj/UTK0318/final_project/analysis/ by using the following commands:
 ```
 mkdir smenezes
 cd smenezes
@@ -29,5 +29,15 @@ To make a symbolic link for the two cultivars files, I used the following comman
 ln -s /lustre/isaac/proj/UTK0318/final_project/raw_data_redbud_pacbio/Covey_m64310e_21122* .
 ln -s /lustre/isaac/proj/UTK0318/final_project/raw_data_redbud_pacbio/ForestPansy_PacBio_CLR.fasta
 ```
+Since the provided files for the Covey cultivar were two .BAM files, and I need the .fastq file to perform the alignment to the reference genome, I used the following commands to convert the two .bam files provided in .fastq files using samtools:
+
+```
+conda install -c bioconda samtools
+```
+```
+samtools fastq Covey_m64310e_211222_030952.hifi_reads.bam > Covey_m64310e_211222_030952.fastq
+samtools fastq Covey_m64310e_211228_221844.hifi_reads.bam > Covey_m64310e_211228_221844.fastq
+```
+
 
 
