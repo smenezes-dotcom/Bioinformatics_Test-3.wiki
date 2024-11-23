@@ -57,7 +57,7 @@ cd 2_minimap2
 ```
 Then, I used the following script to do the alignment to the reference genome:
 
-For the file Covey_m64310e_211222_030952.fastq (nano file "Covey_run1):
+For the file Covey_m64310e_211222_030952.fastq (nano file "Covey_run1"):
 ```
 #!/bin/bash
 #SBATCH -J minimap2
@@ -76,7 +76,10 @@ eval "$(conda shell.bash hook)"
 conda activate minimap2
 minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211222_030952.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211222_030952.sam
 ```
-For the file Covey_m64310e_211228_221844.fastq (nano file "Covey_run2):
+```
+sbatch Covey_run1
+```
+For the file Covey_m64310e_211228_221844.fastq (nano file "Covey_run2"):
 ```
 #!/bin/bash
 #SBATCH -J minimap2
@@ -94,4 +97,27 @@ For the file Covey_m64310e_211228_221844.fastq (nano file "Covey_run2):
 eval "$(conda shell.bash hook)"
 conda activate minimap2
 minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211228_221844.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211228_221844.sam
+```
+
+For the file Covey_m64310e_211228_221844.fastq (nano file "ForestPansy_minimap2"):
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-pb -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/ForestPansy_PacBio_CLR.fasta > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/ForestPansy_PacBio_CLR.sam
+```
+```
+sbatch ForestPansy_minimap2
 ```
