@@ -99,7 +99,7 @@ conda activate minimap2
 minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211228_221844.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211228_221844.sam
 ```
 
-For the file Covey_m64310e_211228_221844.fastq (nano file "ForestPansy_minimap2"):
+For the file ForestPansy_PacBio_CLR.fasta (nano file "ForestPansy_minimap2"):
 ```
 #!/bin/bash
 #SBATCH -J minimap2
