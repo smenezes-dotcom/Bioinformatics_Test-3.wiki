@@ -49,8 +49,15 @@ Then, I used the following command:
 ```
 awk '{if($1 !~ /^>/) total+=length($0)} END {print "Total genome length:", total}' Ccanadensis_705_V3.0.fa
 ```
+
+I created a new directory inside to run minimap2:
+```
+mkdir 2_minimap2
+cd 2_minimap2
+```
 Then, I used the following script to do the alignment to the reference genome:
 
+For the file Covey_m64310e_211222_030952.fastq (nano file "Covey_run1):
 ```
 #!/bin/bash
 #SBATCH -J minimap2
@@ -62,9 +69,44 @@ Then, I used the following script to do the alignment to the reference genome:
 #SBATCH -t 24:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
 
 eval "$(conda shell.bash hook)"
 conda activate minimap2
-minimap2 -ax map-hifi -t 47 Ccanadensis_705_V3.0.fa Covey_m64310e_211222_030952.fastq.gz > Covey_Run1.sam
+minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211222_030952.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211222_030952.sam
 ```
+For the file Covey_m64310e_211228_221844.fastq (nano file "Covey_run2):
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
 
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211228_221844.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211228_221844.sam
+```
