@@ -1,6 +1,6 @@
 ISAAC was used for all computational steps. The raw data is located in the folder smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata.
 
-since I had a lot of problems with some scripts and commands, and I was creating several folders and renaming the files throughout the attempts, I created a final folder called "" where I placed all the final files important for this study, organized within the respective sub-folders. I chose to do it this way, so as not to affect the original locations of the folders generated initially.
+**Obs.:** Since I had several troubles with some scripts and commands, and I was creating several folders and renaming the files throughout the attempts, I created a final folder called "final_report" where I placed all the final files important for this study, organized within the respective sub-folders. I chose to do it this way, so as not to affect the original locations of the folders generated initially.
 
 To work on this project, I downloaded the reference genome fasta file and the gene annotation (gff3) file for Cercis canadensis from Phytozome and saved these files on my personal computer.
 
@@ -57,7 +57,7 @@ I created a new directory inside to run minimap2:
 mkdir 2_minimap2
 cd 2_minimap2
 ```
-Then, I used the following script to do the alignment to the reference genome:
+*Then, I used the following script to do the alignment to the reference genome:
 
 For the file Covey_m64310e_211222_030952.fastq (nano file "Covey_run1"):
 ```
@@ -100,6 +100,7 @@ eval "$(conda shell.bash hook)"
 conda activate minimap2
 minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211228_221844.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211228_221844.sam
 ```
+*
 
 For the file ForestPansy_PacBio_CLR.fasta (nano file "ForestPansy_minimap2"):
 ```
