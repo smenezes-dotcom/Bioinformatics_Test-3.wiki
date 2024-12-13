@@ -238,7 +238,7 @@ conda install -c bioconda cutesv samtools bcftools bedtools
 Then, I created nano files for the script for each cultivar:
 
 For Covey:
-nano file cutesv_Covey.slurm
+nano file: cutesv_Covey.slurm
 
 Script:
 ```
@@ -277,7 +277,7 @@ Covey_sv.vcf \
 ```
 For Forest Pansy:
 
-nano file cutesv_ForestPansy 
+nano file: cutesv_ForestPansy 
 
 Script:
 ```
@@ -336,7 +336,7 @@ For Covey:
 ```
 SURVIVOR stats Covey_sv.vcf -1 -1 -1 Covey_sv.vcf.stats
 ```
-Reults:
+Results:
 Len     Del     Dup     Inv     INS     TRA    UNK
 0-50bp  4667    2       0       4061    5157   0
 50-100bp        3224    3       2       2839   0        0
@@ -559,14 +559,3 @@ Command for overlapping with Exons:
 wc -l weeping_architecture_qtl_sv_exons_overlap.txt
 ```
 Results: 186 SVs overlap with exons in the Weeping Architecture QTL region (output file weeping_architecture_qtl_sv_exons_overlap.txt).
-
-
-
-
-
- 
-
-
-
-
-
