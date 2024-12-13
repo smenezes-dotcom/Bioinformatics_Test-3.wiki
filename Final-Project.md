@@ -57,8 +57,76 @@ I created a new directory inside to run minimap2:
 mkdir 2_minimap2
 cd 2_minimap2
 ```
+For Covey 1: Covey_m64310e_211222_030952
 
-To merge the two .sam files of the Covey cultivar (to work with only one file for this cultivar in the following steps), I used the following commands (inside 2_minimap directory)?
+nano file Covey_run1
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-hifi -t 47 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_pro$
+```
+
+For Covey run 2: Covey_m64310e_211228_221844
+
+nano file Covey_run2
+
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_pro$
+```
+For ForestPansy: ForestPansy_PacBio_CLR.fasta 
+
+nano file ForestPansy_minimap2:
+```
+#!/bin/bash
+#SBATCH -J minimap2
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=48
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+#SBATCH -o "stdout.%j.%N"
+#SBATCH -e "stderr.%j.%N"
+
+eval "$(conda shell.bash hook)"
+conda activate minimap2
+minimap2 -ax map-pb -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_proje$
+```
+```
+sbatch ForestPansy_minimap2
+```
+
+To merge the two .sam files of the Covey cultivar (to work with only one file for this cultivar in the following steps), I used the following commands (inside 2_minimap directory):
 
 Covey 1:   
 ```
@@ -137,28 +205,368 @@ Coverage = Total Bases/Genome Size:
 Coverage for Covey = 26,427,947,034.2 / 367,000,000 = 72.0x
 Coverage for Forest Pansy = 24,742,066,703.52 / 367,000,000 = 67.4x 
 
+For the detection of SVs in each cultivar, I used CuteSV tool:
 
+I created a new directory and moved all the necessary files for this directory:
 
+```
+Mkdir 3_cutesv
+```
+Then, I indexed the sorted .bam files for each cultivar, to generate the .bai files required to run cutesv:
 
-For the file ForestPansy_PacBio_CLR.fasta (nano file "ForestPansy_minimap2"):
+Commands:
+```
+samtools index ForestPansy_PacBio_CLR_sorted.bam
+```
+```
+samtools index Covey_merged.bam
+```
+Command to install:
+```  
+conda install -c bioconda cutesv
+conda activate cutesv
+```
+
+Commands installing the dependencies to run cutesv:
+```
+conda create -n cutesv-env python=3.8
+conda activate cutesv-env
+conda activate cutesv
+conda install -c bioconda cutesv samtools bcftools bedtools
+```
+
+Then, I created nano files for the script for each cultivar:
+
+For Covey:
+nano file cutesv_Covey.slurm
+
+Script:
 ```
 #!/bin/bash
-#SBATCH -J minimap2
+#SBATCH -J cutesv_Covey
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=48
+#SBATCH --cpus-per-task=11
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 2:00:00
+#SBATCH --mail-type=END
+#SBATCH --mail-user=smenezes@utk.edu
+
+
+# Load the conda environment
+eval "$(conda shell.bash hook)"
+conda activate cutesv
+
+# Create output directory for results if it doesn't exist
+mkdir -p Covey_work_dir
+
+# Run cuteSV with the appropriate parameters for the Covey cultivar
+cuteSV \
+--max_cluster_bias_INS 1000 \
+--diff_ratio_merging_INS 0.9 \
+--max_cluster_bias_DEL 1000 \
+--diff_ratio_merging_DEL 0.5 \
+--threads 10 \
+--genotype \
+Covey_merged.bam \
+Ccanadensis_705_V3.0.fa \
+Covey_sv.vcf \
+./Covey_work_dir \
+--retain_work_dir
+```
+For Forest Pansy:
+
+nano file cutesv_ForestPansy 
+
+Script:
+```
+#!/bin/bash
+#SBATCH -J cutesv_ForestPansy
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=11
 #SBATCH -A ISAAC-UTK0318
 #SBATCH -p campus
 #SBATCH -q campus
 #SBATCH -t 24:00:00
 #SBATCH --mail-type=END
 #SBATCH --mail-user=smenezes@utk.edu
-#SBATCH -o "stdout.%j.%N"
-#SBATCH -e "stderr.%j.%N"
 
+# Load the conda environment
 eval "$(conda shell.bash hook)"
-conda activate minimap2
-minimap2 -ax map-pb -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/ForestPansy_PacBio_CLR.fasta > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/ForestPansy_PacBio_CLR.sam
+conda activate cutesv
+
+# Create output directory for results if it doesn't exist
+mkdir -p ForestPansy_work_dir
+
+# Run cuteSV with settings tailored for PacBio CLR data
+cuteSV \
+    --max_cluster_bias_INS 100 \
+    --diff_ratio_merging_INS 0.3 \
+    --max_cluster_bias_DEL 200 \
+    --diff_ratio_merging_DEL 0.5 \
+    --threads 10 \
+    --genotype \
+    ForestPansy_PacBio_CLR_sorted.bam \
+    Ccanadensis_705_V3.0.fa \
+    ForestPansy_sv.vcf \
+    ForestPansy_work_dir
+```
+Then, I used the .vcf files generated by CuteSV for analyses in SURVIVOR:
+
+```
+mkdir 4_survivor
+cd 4_survivor
+```
+
+To merge the .vcf files:
+```
+~/miniforge3/envs/survivor/bin/SURVIVOR merge vcf_list.txt 1000 2 1 1 0 30 merged_sv.vcf
 ```
 ```
-sbatch ForestPansy_minimap2
+conda create -n survivor bioconda::survivor
+conda activate survivor
 ```
+Output: merged_sv.vcf
+
+To see the stats results:
+
+For Covey:
+
+```
+SURVIVOR stats Covey_sv.vcf -1 -1 -1 Covey_sv.vcf.stats
+```
+Reults:
+Len     Del     Dup     Inv     INS     TRA    UNK
+0-50bp  4667    2       0       4061    5157   0
+50-100bp        3224    3       2       2839   0        0
+100-1000bp      7441    33      50      6589   0        0
+1000-10000bp    4130    124     60      3507   0        0
+10000+bp        1017    237     30      96     0        0
+
+For Forest Pansy:
+
+```
+conda create -n survivor bioconda::survivor
+conda activate survivor
+SURVIVOR stats ForestPansy_sv.vcf -1 -1 -1 ForestPansy_sv.vcf.stats
+```
+
+Results:
+
+Len     Del     Dup     Inv     INS     TRA    UNK
+0-50bp   6596    0       0       5773    4999   0
+50-100bp        4821    0       3       4015   0        0
+100-1000bp      12344   12      54      9761   0        0
+1000-10000bp    5127    92      59      4604   0        0
+10000+bp        957     179     21      157    0        0
+
+To identify SVs in the two QTLs of interest, I used Bedtools with the merged_sv.vcf file generated by SURVIVOR:
+
+```
+mkdir 5_bedtools
+cd 5_bedtools
+```
+
+Then, I created the .bed files for each QTL region:
+
+Leaf Color QTL location: Chr03:38376744-38442126
+
+```
+echo -e "Chr03\t38376744\t38442126" > leaf_color_qtl.bed
+```
+Weeping Architecture QTL location: Chr06:38174529-41323323
+
+```
+echo -e "Chr06\t38174529\t41323323" > weeping_architecture_qtl.bed
+```
+
+To mapping SVs to the QTLs, I performed the following steps using Bedtools intersect:
+
+Command:
+
+```
+bedtools intersect -a merged_sv.vcf -b leaf_color_qtl.bed -header > leaf_color_qtl_sv.vcf
+```
+```
+bedtools intersect -a merged_sv.vcf -b weeping_architecture_qtl.bed -header > weeping_architecture_qtl_sv.vcf
+```
+Results in the outputs: 
+leaf_color_qtl_sv.vcf 
+weeping_architecture_qtl_sv.vc
+
+To analyze the results, I used VCFtools:
+
+```
+conda install -c bioconda pyvcf
+conda install -c bioconda vcftools
+```
+
+Then, I created a file in nano with script to analysis of leaf color QTL:
+
+nano file: leaf_color_qtl_variant_frequency_script.py 
+
+Script for leaf color:
+
+```
+import vcf
+from collections import Counter
+
+# Open the VCF file
+vcf_reader = vcf.Reader(filename='leaf_color_qtl_sv.vcf')
+
+# Counter for genotypes
+genotype_counter = Counter()
+
+# Iterate over the variants and count the genotypes
+for record in vcf_reader:
+    for sample in record.samples:
+        genotype = sample['GT']
+        genotype_counter[genotype] += 1
+
+# Print the genotype frequencies
+print(genotype_counter)
+```
+Output for QTL leaf color: 
+
+Counter({'1/1': 12, '0/1': 8, '0/0': 2})
+
+
+I created a file in nano with script to analysis of QTL weeping architecture:
+
+nano file: weeping_architecture_qtl_variant_frequency_script.py
+
+Script:
+
+```
+import vcf
+from collections import Counter
+# Open the VCF file
+vcf_reader = vcf.Reader(filename='weeping_architecture_qtl_sv.vcf')
+# Counter for genotypes
+genotype_counter = Counter()
+# Iterate over the variants and count the genotypes
+for record in vcf_reader:
+    for sample in record.samples:
+        genotype = sample['GT']
+        genotype_counter[genotype] += 1
+
+# Print the genotype frequencies
+print(genotype_counter)
+```
+
+Output for QTL weeping architecture: 
+
+Counter({'1/1': 250, '0/1': 117, '0/0': 5})
+
+The results were organized in Excel tables and I used I used matplotlib in Python to generate graphical visualization for Genotype distributions data:
+
+```
+conda install matplotlib
+```
+
+Then I created a nano file for leaf color: nano genotype_distribution_leaf_color.py
+
+Script for leaf color: 
+
+```
+import matplotlib
+matplotlib.use('Agg')  # Use a non-interactive backend
+import matplotlib.pyplot as plt
+import numpy as np
+# Example data (replace this with your actual genotype distribution data)
+genotype = ['1/1', '0/1', '0/0']
+counts = [12, 8, 2]
+# Create a bar plot
+plt.bar(genotype, counts, color=['blue', 'orange', 'green'])
+# Add labels and title
+plt.xlabel('Genotype')
+plt.ylabel('Frequency')
+plt.title('Genotype Distribution for Leaf Color QTL')
+# Save the plot to a file
+plt.savefig('genotype_distribution_leaf_color.png')
+# Optionally, you can also close the plot to free up memory
+plt.close()
+```
+
+Then I created a nano file for weeping architecture: nano genotype_distribution_weeping_architecture.py
+
+Script for weeping architecture:
+
+```
+import matplotlib.pyplot as plt
+import vcf
+from collections import Counter
+# Open the VCF file for Weeping Architecture QTL
+vcf_reader = vcf.Reader(filename='weeping_architecture_qtl_sv.vcf')
+# Counter for genotypes
+genotype_counter = Counter()
+# Iterate over the variants and count the genotypes
+for record in vcf_reader:
+    for sample in record.samples:
+        genotype = sample['GT']
+        genotype_counter[genotype] += 1
+# Print the genotype frequencies
+print(genotype_counter)
+# Plotting the results for Weeping Architecture QTL
+genotypes = list(genotype_counter.keys())
+counts = list(genotype_counter.values())
+plt.figure(figsize=(8,6))
+plt.bar(genotypes, counts)
+plt.xlabel('Genotype')
+plt.ylabel('Frequency')
+plt.title('Genotype Distribution - Weeping Architecture QTL')
+plt.savefig('genotype_distribution_weeping_architecture.png')
+plt.show() 
+```
+
+Command to run:
+ ```
+python genotype_distribution.py
+```
+
+To evaluate if the SVs identified in the QTL regions overlap with Genes and Exons, I used Bedtools intersect to associate the former data with the reference genome annotation (.gff3 file): 
+
+Leaf color QTLs:
+
+Command for overlapping with Genes: 
+
+```
+wc -l leaf_color_qtl_sv_genes_overlap.txt
+```
+Results: 11 SVs overlap genes in the leaf color QTL region (Outpiut file: leaf_color_qtl_sv_genes_overlap.txt).
+
+Command for overlapping with Exons: 
+```
+grep "exon" Ccanadensis_705_V3.1.gene.gff3 > exons.gff
+bedtools intersect -a leaf_color_qtl_sv.vcf -b exons.gff -wa -c > leaf_color_qtl_sv_exons_overlap.txt
+wc -l leaf_color_qtl_sv_exons_overlap.txt
+```
+Results: 11 SVs overlap exons in the leaf color QTL region (output file leaf_color_qtl_sv_exons_overlap.txt).
+
+Weeping Architecture QTLs:
+
+Command for overlapping with Genes: 
+
+``` 
+wc -l weeping_architecture_qtl_sv_genes_overlap.txt
+```
+Results: 186 SVs overlap with genes in the Weeping Architecture QTL (output file: weeping_architecture_qtl_sv_genes_overlap.txt).
+
+Command for overlapping with Exons:
+
+```
+wc -l weeping_architecture_qtl_sv_exons_overlap.txt
+```
+Results: 186 SVs overlap with exons in the Weeping Architecture QTL region (output file weeping_architecture_qtl_sv_exons_overlap.txt).
+
+
+
+
+
+ 
+
+
+
+
+
