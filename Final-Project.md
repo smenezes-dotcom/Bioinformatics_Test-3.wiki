@@ -143,7 +143,7 @@ samtools view -bS ForestPansy_PacBio_CLR.sam > ForestPansy_PacBio_CLR.bam
 ```
 -bS: Converts SAM to BAM
 ```
-Then, I sorted the .bam files?
+Then, I sorted the .bam files:
 
 ```
 samtools sort Covey_m64310e_211222_030952.bam -o Covey_m64310e_211222_030952_sorted.bam
