@@ -1,5 +1,7 @@
 ISAAC was used for all computational steps. The raw data is located in the folder smenezes@login2.isaac.tennessee.edu:/lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata.
 
+since I had a lot of problems with some scripts and commands, and I was creating several folders and renaming the files throughout the attempts, I created a final folder called "" where I placed all the final files important for this study, organized within the respective sub-folders. I chose to do it this way, so as not to affect the original locations of the folders generated initially.
+
 To work on this project, I downloaded the reference genome fasta file and the gene annotation (gff3) file for Cercis canadensis from Phytozome and saved these files on my personal computer.
 
 Then, I created a new directory on /lustre/isaac/proj/UTK0318/final_project/analysis/ by using the following commands:
