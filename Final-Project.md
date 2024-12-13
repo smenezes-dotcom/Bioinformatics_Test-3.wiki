@@ -57,50 +57,88 @@ I created a new directory inside to run minimap2:
 mkdir 2_minimap2
 cd 2_minimap2
 ```
-*Then, I used the following script to do the alignment to the reference genome:
 
-For the file Covey_m64310e_211222_030952.fastq (nano file "Covey_run1"):
-```
-#!/bin/bash
-#SBATCH -J minimap2
-#SBATCH --nodes=1
-#SBATCH --cpus-per-task=48
-#SBATCH -A ISAAC-UTK0318
-#SBATCH -p campus
-#SBATCH -q campus
-#SBATCH -t 24:00:00
-#SBATCH --mail-type=END
-#SBATCH --mail-user=smenezes@utk.edu
-#SBATCH -o "stdout.%j.%N"
-#SBATCH -e "stderr.%j.%N"
+To merge the two .sam files of the Covey cultivar (to work with only one file for this cultivar in the following steps), I used the following commands (inside 2_minimap directory)?
 
-eval "$(conda shell.bash hook)"
-conda activate minimap2
-minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211222_030952.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211222_030952.sam
+Covey 1:   
+```
+samtools view -bS Covey_m64310e_211222_030952.sam > Covey_m64310e_211222_030952.bam
+```
+Covey 2:   
+```
+samtools view -bS Covey_m64310e_211228_221844.sam > Covey_m64310e_211228_221844.bam
+```
+Forest Pansy: 
+```
+samtools view -bS ForestPansy_PacBio_CLR.sam > ForestPansy_PacBio_CLR.bam
 ```
 ```
-sbatch Covey_run1
+-bS: Converts SAM to BAM
 ```
-For the file Covey_m64310e_211228_221844.fastq (nano file "Covey_run2"):
-```
-#!/bin/bash
-#SBATCH -J minimap2
-#SBATCH --nodes=1
-#SBATCH --cpus-per-task=48
-#SBATCH -A ISAAC-UTK0318
-#SBATCH -p campus
-#SBATCH -q campus
-#SBATCH -t 24:00:00
-#SBATCH --mail-type=END
-#SBATCH --mail-user=smenezes@utk.edu
-#SBATCH -o "stdout.%j.%N"
-#SBATCH -e "stderr.%j.%N"
+Then, I sorted the .bam files?
 
-eval "$(conda shell.bash hook)"
-conda activate minimap2
-minimap2 -ax map-hifi -t 48 /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Ccanadensis_705_V3.0.fa /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/1_rawdata/Covey_m64310e_211228_221844.fastq > /lustre/isaac/proj/UTK0318/final_project/analysis/smenezes/2_minimap2/Covey_m64310e_211228_221844.sam
 ```
-*
+samtools sort Covey_m64310e_211222_030952.bam -o Covey_m64310e_211222_030952_sorted.bam
+```
+```
+samtools sort Covey_m64310e_211228_221844.bam -o Covey_m64310e_211228_221844_sorted.bam
+```
+```
+samtools sort ForestPansy_PacBio_CLR.bam -o ForestPansy_PacBio_CLR_sorted.bam
+```
+To merge the sorted .bam files from the two run from Covey, I used the following command:
+
+```
+samtools merge Covey_merged.bam Covey_m64310e_211222_030952_sorted.bam Covey_m64310e_211228_221844_sorted.bam
+```
+
+Thus, for the downstream analyses, I used the following files:
+
+For Covey cultivar: Covey_merged.bam file (merged and sorted alignment data for all Covey runs)
+For Forest Pansy cultivar: ForestPansy_PacBio_CLR_sorted.bam file (the sorted BAM file for the Forest Pansy alignment).
+
+To calculate metrics such as total number of reads, average read length, and coverage, I used Samtools and performed the following steps:
+
+For Covey: 
+```
+samtools view Covey_merged.bam | wc -l
+```
+Number of reads: 4,881,740 reads
+
+Average read length = 5,411.33 bp
+
+Command: 
+```
+samtools view Covey_merged.bam | awk '{sum+=length($10)} END {print "Average read length =", sum/NR}'
+```
+Total Bases: 4,881,740 × 5,411.33 = 26,427,947,034.2 bp = 26.43 billion bp
+(Total Bases = Total Reads × Average Read Length)
+
+For Forest Pansy:
+```
+samtools view ForestPansy_PacBio_CLR_sorted.bam | wc -l
+```
+Number of reads: 4,365,189 reads
+
+Average Read Length: 5,664.48 bp
+
+Command: 
+```
+samtools view ForestPansy_PacBio_CLR_sorted.bam | awk '{sum+=length($10)} END {print "Average read length =", sum/NR}'
+```
+Total Bases: 4,365,189 × 5, 664.48 = 24,742,066,703.52 bp = 24.74 billion bp
+
+I used the estimated haploid genome size for _Cercis canadensis_, based on Stai et al. 2019: approximately 367 Mbp. 
+
+Then, I calculate the genome coverage as follows:
+
+Coverage = Total Bases/Genome Size: 
+
+Coverage for Covey = 26,427,947,034.2 / 367,000,000 = 72.0x
+Coverage for Forest Pansy = 24,742,066,703.52 / 367,000,000 = 67.4x 
+
+
+
 
 For the file ForestPansy_PacBio_CLR.fasta (nano file "ForestPansy_minimap2"):
 ```
